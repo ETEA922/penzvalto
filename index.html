@@ -130,12 +130,7 @@ main {
     font-weight: 800;
     margin: 0 0 20px;
 }
-.converter-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr);
-    gap: 14px;
-    align-items: end;
-}
+.amount-field { margin-bottom: 20px; }
 .field { min-width: 0; }
 label {
     display: block;
@@ -159,7 +154,12 @@ input:focus, select:focus {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px rgba(49, 93, 168, .12);
 }
-.amount-field { margin-bottom: 20px; }
+.converter-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr);
+    gap: 14px;
+    align-items: end;
+}
 .swap-wrap {
     display: flex;
     justify-content: center;
@@ -237,31 +237,7 @@ input:focus, select:focus {
     font-size: 13px;
     line-height: 1.5;
 }
-.banknote-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 15px;
-}
-.banknote-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 13px;
-}
-.banknote-card img {
-    width: 100%;
-    height: 150px;
-    object-fit: contain;
-    display: block;
-    margin-bottom: 10px;
-}
-.banknote-card a {
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: none;
-}
-.banknote-card a:hover { text-decoration: underline; }
-.loading, .notice {
+.loading {
     padding: 15px;
     border-radius: 10px;
     background: var(--soft);
@@ -297,7 +273,6 @@ footer a { margin: 0 7px; text-decoration: none; }
     <a class="brand" href="./">Pinguán Pénzváltó</a>
     <a class="header-link" href="https://pinguana.fandom.com/hu/wiki/Main_Page" target="_blank" rel="noopener">Pinguána-wiki ↗</a>
 </header>
-
 <main>
     <div class="menu-area">
         <div class="menu-left">
@@ -309,76 +284,53 @@ footer a { margin: 0 7px; text-decoration: none; }
         </div>
         <div class="entry-count" id="currencyCount">Betöltés...</div>
     </div>
-
     <h1 class="page-title">Pénzváltó</h1>
     <p class="page-subtitle">Váltsd át a Pinguán Unio pénznemeit egyszerűen, az adatbázisban tárolt értékek alapján.</p>
-
     <section class="panel">
         <h2 class="panel-heading">Pénznem átváltása</h2>
-
         <div class="field amount-field">
             <label for="amount">Átváltandó összeg</label>
             <input id="amount" type="number" step="any" min="0" placeholder="Írj be egy összeget" value="1">
         </div>
-
         <div class="converter-grid">
             <div class="field">
                 <label for="fromCurrency">Kiinduló pénznem</label>
-                <select id="fromCurrency">
-                    <option value="PNG">Pinguán</option>
-                </select>
+                <select id="fromCurrency"></select>
             </div>
-
             <div class="swap-wrap">
                 <button class="swap-button" id="swapButton" title="Pénznemek felcserélése" aria-label="Pénznemek felcserélése">⇄</button>
             </div>
-
             <div class="field">
                 <label for="toCurrency">Eredmény pénzneme</label>
-                <select id="toCurrency">
-                    <option value="PNC">Pinguáncent</option>
-                </select>
+                <select id="toCurrency"></select>
             </div>
         </div>
-
         <div class="result-panel" aria-live="polite">
             <div class="result-label">Átváltott összeg</div>
-            <div class="result-value" id="result">100</div>
-            <div class="result-currency" id="resultCurrency">Pinguáncent</div>
+            <div class="result-value" id="result">—</div>
+            <div class="result-currency" id="resultCurrency"></div>
         </div>
-
         <div class="rate-info" id="rateInfo">Az árfolyam betöltése...</div>
         <div class="error" id="errorMessage"></div>
     </section>
-
     <section class="section">
         <h2 class="section-title">Pénznemek és alapértékeik</h2>
         <div class="currency-grid" id="currencyCards">
             <div class="loading">Pénznemek betöltése...</div>
         </div>
     </section>
-
-    <section class="section" id="banknotesSection">
-        <h2 class="section-title">Pinguán címletek</h2>
-        <div class="banknote-grid" id="banknoteCards">
-            <div class="loading">Címletek betöltése...</div>
-        </div>
-    </section>
 </main>
-
 <footer>
     <div>Pinguán Pénzváltó</div>
     <p>
         <a href="https://pinguana.fandom.com/hu/wiki/Main_Page" target="_blank" rel="noopener">Pinguána-wiki</a>
-        <a href="https://pinguana.fandom.com/hu/wiki/Pénzváltó_API" target="_blank" rel="noopener">Pénzváltó adatbázis</a>
+        <a href="https://pinguana.fandom.com/hu/wiki/P%C3%A9nzv%C3%A1lt%C3%B3_API" target="_blank" rel="noopener">Pénzváltó adatbázis</a>
         <a href="https://github.com/ETEA922/penzvalto" target="_blank" rel="noopener">Program forráskódja</a>
     </p>
 </footer>
-
 <script>
 const API = "https://pinguana.fandom.com/hu/api.php";
 const API_PAGE = "Pénzváltó_API";
-
 let database = null;
 let currencyByCode = {};
 
@@ -399,24 +351,18 @@ async function loadDatabase() {
         formatversion: "2",
         origin: "*"
     });
-
     const response = await fetch(API + "?" + params.toString());
     if (!response.ok) throw new Error("A wiki API nem érhető el.");
-
     const data = await response.json();
     if (data.error) throw new Error(data.error.info || "Wiki API hiba.");
-
     const html = data.parse && data.parse.text;
     if (!html) throw new Error("Az API oldal nem adott vissza adatot.");
-
     const parsedDocument = new DOMParser().parseFromString(html, "text/html");
     const jsonText = parsedDocument.body.textContent.trim();
-
     const parsedDatabase = JSON.parse(jsonText);
     if (!Array.isArray(parsedDatabase.penznemek)) {
         throw new Error("A pénznem-adatbázis formátuma hibás.");
     }
-
     return parsedDatabase;
 }
 
@@ -430,6 +376,7 @@ function formatNumber(number) {
 function fillCurrencySelects() {
     fromSelect.replaceChildren();
     toSelect.replaceChildren();
+    currencyByCode = {};
 
     for (const currency of database.penznemek) {
         const optionFrom = document.createElement("option");
@@ -473,42 +420,11 @@ function displayCurrencyCards() {
         name.textContent = currency.nev;
 
         const value = document.createElement("span");
-        value.textContent = "1 " + currency.nev + " = " +
-            formatNumber(currency.alapErtek) + " " + database.alapEgyseg;
+        value.textContent =
+            "1 " + currency.nev + " = " +
+            formatNumber(currency.alapErtek) + " Pinguán";
 
         card.append(name, value);
-        container.appendChild(card);
-    }
-}
-
-function displayBanknotes() {
-    const container = document.getElementById("banknoteCards");
-    const banknotes = database.cimletek || [];
-    container.replaceChildren();
-
-    if (banknotes.length === 0) {
-        document.getElementById("banknotesSection").hidden = true;
-        return;
-    }
-
-    document.getElementById("banknotesSection").hidden = false;
-
-    for (const banknote of banknotes) {
-        const card = document.createElement("div");
-        card.className = "banknote-card";
-
-        const image = document.createElement("img");
-        image.src = banknote.kep;
-        image.alt = banknote.nev;
-        image.loading = "lazy";
-
-        const link = document.createElement("a");
-        link.href = banknote.oldal;
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = banknote.nev;
-
-        card.append(image, link);
         container.appendChild(card);
     }
 }
@@ -520,7 +436,6 @@ function updateEntryCount() {
 
 function calculate() {
     errorElement.textContent = "";
-
     const amountText = amountInput.value.trim();
     const amount = Number(amountText);
 
@@ -541,8 +456,8 @@ function calculate() {
         return;
     }
 
-    const baseAmount = amount * fromCurrency.alapErtek;
-    const convertedAmount = baseAmount / toCurrency.alapErtek;
+    const pinguánAmount = amount * fromCurrency.alapErtek;
+    const convertedAmount = pinguánAmount / toCurrency.alapErtek;
 
     resultElement.textContent = formatNumber(convertedAmount);
     resultCurrencyElement.textContent = toCurrency.nev;
@@ -551,7 +466,7 @@ function calculate() {
     rateInfoElement.textContent =
         "1 " + fromCurrency.nev + " = " +
         formatNumber(oneUnit) + " " + toCurrency.nev +
-        " · Az átváltás alapja: " + database.alapEgyseg + ".";
+        " · Az átváltás alapja: Pinguán.";
 }
 
 function swapCurrencies() {
@@ -564,16 +479,13 @@ function swapCurrencies() {
 async function start() {
     try {
         database = await loadDatabase();
-
         fillCurrencySelects();
         displayCurrencyMenu();
         displayCurrencyCards();
-        displayBanknotes();
         updateEntryCount();
         calculate();
     } catch (error) {
         console.error("Pénzváltó betöltési hiba:", error);
-
         document.getElementById("currencyCards").textContent =
             "Nem sikerült betölteni a pénznemeket.";
         document.getElementById("currencyMenuItems").textContent =
@@ -596,7 +508,6 @@ document.getElementById("menuToggle").addEventListener("click", () => {
 document.addEventListener("click", event => {
     const menu = document.getElementById("currencyMenu");
     const button = document.getElementById("menuToggle");
-
     if (!menu.contains(event.target) && !button.contains(event.target)) {
         menu.classList.remove("open");
         button.setAttribute("aria-expanded", "false");
