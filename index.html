@@ -476,8 +476,8 @@ function fillCurrencySelects() {
         elements.to.add(new Option(label, currency.kod));
     });
 
-    elements.from.value = database.alapPenznem || "PNG";
-    elements.to.value = database.alapEredmenyPenznem || "PNC";
+    elements.from.value = database.alapPenznem || "P";
+    elements.to.value = database.alapEredmenyPenznem || "Pc";
 }
 
 function displayCurrencyMenu() {
@@ -531,11 +531,11 @@ function calculate() {
     const pinguánAmount = amount * fromCurrency.alapErtek;
     const convertedAmount = pinguánAmount / toCurrency.alapErtek;
 
-    elements.result.textContent = formatNumber(convertedAmount) + " " + toCurrency.nev;
+    elements.result.textContent = formatNumber(convertedAmount) + " " + toCurrency.nev + " (" + toCurrency.kod + ")";
     elements.rateInfo.textContent =
-        "1 " + fromCurrency.nev + " = " +
+        "1 " + fromCurrency.nev + " (" + fromCurrency.kod + ") = " +
         formatNumber(fromCurrency.alapErtek / toCurrency.alapErtek) +
-        " " + toCurrency.nev;
+        " " + toCurrency.nev + " (" + toCurrency.kod + ")";
 }
 
 elements.amount.addEventListener("input", calculate);
