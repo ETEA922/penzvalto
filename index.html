@@ -45,9 +45,7 @@ header p{
     font-size:17px;
     font-style:italic;
 }
-header p a{
-    font-weight:bold;
-}
+header p a{font-weight:bold}
 .container{
     width:min(850px,calc(100% - 28px));
     margin:0 auto 35px;
@@ -125,9 +123,7 @@ header p a{
     font-weight:bold;
     font-size:15px;
 }
-.dropdown a:hover,.currency-menu-item:hover{
-    background:#f0e2c2;
-}
+.dropdown a:hover,.currency-menu-item:hover{background:#f0e2c2}
 .currency-menu-item{
     width:100%;
     background:transparent;
@@ -154,13 +150,17 @@ main{padding-top:35px}
     border-bottom:1px solid var(--border);
 }
 .panel h3{margin:0 0 15px;font-size:19px}
-.converter-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:15px;
+.amount-field{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    width:100%;
+    margin-bottom:19px;
 }
-.field{display:flex;flex-direction:column;gap:7px}
-.field label{font-weight:bold;font-size:16px}
+.amount-field label,.field label{
+    font-weight:bold;
+    font-size:16px;
+}
 input,select{
     width:100%;
     min-height:49px;
@@ -176,23 +176,34 @@ input:focus,select:focus{
     outline:2px solid #c5a36d;
     outline-offset:2px;
 }
-.swap-row{
+.currency-row{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);
+    gap:10px;
+    align-items:end;
+}
+.field{
     display:flex;
-    justify-content:center;
-    margin:16px 0;
+    flex-direction:column;
+    gap:7px;
+    min-width:0;
 }
 .swap-button{
+    width:54px;
+    height:49px;
     border:2px solid var(--border);
     border-radius:7px;
-    padding:8px 20px;
     background:var(--panel2);
     color:var(--accent-dark);
-    font-size:19px;
+    font-size:25px;
     cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 }
 .swap-button:hover{background:#e5d2a8}
 .result-box{
-    margin-top:17px;
+    margin-top:20px;
     padding:18px;
     border:1.5px solid var(--border);
     border-radius:8px;
@@ -260,7 +271,15 @@ footer a{font-weight:bold}
     .menu-button,.toolbar-info{font-size:13px}
     .panel{padding:19px 16px}
     .panel h2{font-size:23px}
-    .converter-grid{grid-template-columns:1fr}
+    .currency-row{
+        grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);
+        gap:6px;
+    }
+    .swap-button{
+        width:42px;
+        font-size:21px;
+    }
+    select{padding:9px 5px;font-size:14px}
     main{padding-top:24px}
 }
 </style>
@@ -303,23 +322,23 @@ footer a{font-weight:bold}
             <h2>Pénzváltó</h2>
             <h3>Váltsd át a pénzedet egyszerűen!</h3>
 
-            <div class="converter-grid">
-                <div class="field">
-                    <label for="amount">Összeg</label>
-                    <input id="amount" type="number" step="any" min="0" value="1" placeholder="Írd be az összeget">
-                </div>
-                <div class="field">
-                    <label for="fromCurrency">Erről a pénznemről</label>
-                    <select id="fromCurrency"></select>
-                </div>
-                <div class="field">
-                    <label for="toCurrency">Erre a pénznemre</label>
-                    <select id="toCurrency"></select>
-                </div>
+            <div class="amount-field">
+                <label for="amount">Összeg</label>
+                <input id="amount" type="number" step="any" min="0" value="1" placeholder="Írd be az összeget">
             </div>
 
-            <div class="swap-row">
-                <button class="swap-button" id="swapButton" title="Pénznemek felcserélése" aria-label="Pénznemek felcserélése">⇅</button>
+            <div class="currency-row">
+                <div class="field">
+                    <label for="fromCurrency">Erről</label>
+                    <select id="fromCurrency"></select>
+                </div>
+
+                <button class="swap-button" id="swapButton" title="Pénznemek felcserélése" aria-label="Pénznemek felcserélése">⇄</button>
+
+                <div class="field">
+                    <label for="toCurrency">Erre</label>
+                    <select id="toCurrency"></select>
+                </div>
             </div>
 
             <div class="result-box">
