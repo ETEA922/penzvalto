@@ -6,599 +6,528 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pinguán Pénzváltó</title>
 <style>
-:root {
-    --bg: #f0dfb8;
-    --panel: #fbf2dc;
-    --panel-strong: #f8edcf;
-    --text: #49351e;
-    --muted: #806b49;
-    --border: #9b7845;
-    --border-light: #c6a875;
-    --accent: #62451f;
-    --accent-hover: #795727;
-    --shadow: 0 3px 9px rgba(77, 52, 20, .13);
+:root{
+    --bg:#f3e7c7;
+    --panel:#fff9e8;
+    --panel2:#eee0bd;
+    --text:#49351f;
+    --muted:#80613a;
+    --border:#9a7541;
+    --border-light:#d9c9a5;
+    --accent:#795326;
+    --accent-dark:#62421f;
+    --shadow:0 5px 15px rgba(75,49,17,.13);
 }
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+    margin:0;
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Georgia,"Times New Roman",serif;
 }
-body {
-    margin: 0;
-    min-height: 100vh;
-    padding: 48px 20px 24px;
-    background: var(--bg);
-    color: var(--text);
-    font-family: Georgia, "Times New Roman", serif;
+a{color:var(--accent-dark)}
+header{
+    text-align:center;
+    padding:0 18px 26px;
 }
-.page {
-    width: 100%;
-    max-width: 850px;
-    margin: 0 auto;
+header h1{
+    margin:0;
+    font-size:clamp(30px,5vw,43px);
+    line-height:1.2;
+    color:var(--accent-dark);
+    text-decoration:underline;
+    text-decoration-thickness:2px;
+    text-underline-offset:5px;
 }
-.site-header {
-    text-align: center;
-    margin-bottom: 27px;
+header p{
+    margin:10px 0 0;
+    font-size:17px;
+    font-style:italic;
 }
-.site-header h1 {
-    margin: 0;
-    font-size: clamp(30px, 5vw, 46px);
-    line-height: 1.2;
-    font-weight: bold;
-    color: var(--accent);
+header p a{
+    font-weight:bold;
 }
-.site-header h1 a {
-    color: inherit;
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
+.container{
+    width:min(850px,calc(100% - 28px));
+    margin:0 auto 35px;
 }
-.site-header p {
-    margin: 8px 0 0;
-    font-size: 16px;
-    font-style: italic;
+.toolbar{
+    border-top:2px solid var(--border);
+    padding-top:19px;
+    display:grid;
+    grid-template-columns:48px 85px minmax(100px,1fr) auto;
+    gap:9px;
+    align-items:center;
+    position:relative;
+    z-index:5;
 }
-.site-header p a {
-    color: var(--accent);
-    font-weight: bold;
+.menu-wrap{position:relative}
+.menu-button,.toolbar-info{
+    min-height:45px;
+    border:2px solid var(--border);
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:inherit;
+    font-weight:bold;
+    font-size:15px;
 }
-.top-line {
-    border: 0;
-    border-top: 3px double var(--border);
-    margin: 28px 0 18px;
+.menu-button{
+    width:100%;
+    background:var(--accent);
+    color:white;
+    cursor:pointer;
 }
-.toolbar {
-    display: grid;
-    grid-template-columns: 48px auto minmax(150px, 1fr) auto;
-    gap: 9px;
-    align-items: stretch;
-    margin-bottom: 34px;
+.menu-button:hover{background:var(--accent-dark)}
+.menu-button.hamburger{font-family:Arial,sans-serif;font-size:25px}
+.toolbar-info{
+    background:#fff7e2;
+    padding:0 13px;
+    text-align:center;
+    color:var(--accent-dark);
 }
-.toolbar button,
-.toolbar .counter,
-.toolbar .section-label {
-    min-height: 44px;
-    border: 2px solid var(--border);
-    border-radius: 9px;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: bold;
+.dropdown{
+    display:none;
+    position:absolute;
+    top:54px;
+    left:0;
+    width:min(390px,calc(100vw - 42px));
+    padding:17px 18px;
+    background:var(--panel);
+    border:2px solid var(--border);
+    border-radius:11px;
+    box-shadow:var(--shadow);
+    z-index:20;
 }
-.menu-button {
-    background: var(--accent);
-    color: #fff8e9;
-    cursor: pointer;
-    font-size: 22px !important;
+.dropdown.open{display:block}
+.dropdown h2{
+    margin:0 0 13px;
+    padding-bottom:9px;
+    border-bottom:1px solid var(--border-light);
+    font-size:23px;
 }
-.menu-button:hover,
-.primary-button:hover {
-    background: var(--accent-hover);
+.dropdown h3{
+    margin:15px 0 5px;
+    padding:8px 10px;
+    background:var(--panel2);
+    border-left:4px solid var(--accent);
+    border-radius:4px;
+    font-size:17px;
 }
-.section-label {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 15px;
-    background: var(--accent);
-    color: #fff8e9;
+.dropdown a,.currency-menu-item{
+    display:block;
+    padding:9px 10px 9px 23px;
+    border-bottom:1px solid var(--border-light);
+    color:var(--accent-dark);
+    text-decoration:none;
+    font-weight:bold;
+    font-size:15px;
 }
-.status {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px 12px;
-    background: var(--panel);
-    color: var(--muted);
-    text-align: center;
+.dropdown a:hover,.currency-menu-item:hover{
+    background:#f0e2c2;
 }
-.counter {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 13px;
-    background: var(--panel);
-    white-space: nowrap;
+.currency-menu-item{
+    width:100%;
+    background:transparent;
+    border-top:0;
+    border-left:0;
+    border-right:0;
+    text-align:left;
+    font-family:inherit;
+    cursor:pointer;
 }
-.menu-panel {
-    display: none;
-    margin: -22px 0 25px;
-    padding: 13px;
-    border: 2px solid var(--border);
-    border-radius: 10px;
-    background: var(--panel);
-    box-shadow: var(--shadow);
+main{padding-top:35px}
+.panel{
+    background:rgba(255,250,234,.84);
+    border:2px solid var(--border);
+    border-radius:12px;
+    padding:24px 28px;
+    box-shadow:0 2px 6px rgba(75,49,17,.06);
+    margin-bottom:30px;
 }
-.menu-panel.open {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
+.panel h2{
+    font-size:26px;
+    margin:0 0 18px;
+    padding-bottom:12px;
+    border-bottom:1px solid var(--border);
 }
-.menu-panel a {
-    display: inline-block;
-    padding: 9px 13px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    color: var(--accent);
-    text-decoration: none;
-    font-weight: bold;
+.panel h3{margin:0 0 15px;font-size:19px}
+.converter-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
 }
-.menu-panel a:hover {
-    background: var(--panel-strong);
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-weight:bold;font-size:16px}
+input,select{
+    width:100%;
+    min-height:49px;
+    padding:10px 12px;
+    background:#fffaf0;
+    color:var(--text);
+    border:1.5px solid var(--border);
+    border-radius:7px;
+    font-family:inherit;
+    font-size:16px;
 }
-.panel {
-    padding: 23px 25px 25px;
-    border: 2px solid var(--border);
-    border-radius: 13px;
-    background: var(--panel);
-    box-shadow: var(--shadow);
+input:focus,select:focus{
+    outline:2px solid #c5a36d;
+    outline-offset:2px;
 }
-.panel h2 {
-    margin: 0 0 20px;
-    text-align: center;
-    font-size: 22px;
+.swap-row{
+    display:flex;
+    justify-content:center;
+    margin:16px 0;
 }
-.converter-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
-    gap: 12px;
-    align-items: end;
+.swap-button{
+    border:2px solid var(--border);
+    border-radius:7px;
+    padding:8px 20px;
+    background:var(--panel2);
+    color:var(--accent-dark);
+    font-size:19px;
+    cursor:pointer;
 }
-.field {
-    min-width: 0;
+.swap-button:hover{background:#e5d2a8}
+.result-box{
+    margin-top:17px;
+    padding:18px;
+    border:1.5px solid var(--border);
+    border-radius:8px;
+    background:#fff6df;
+    text-align:center;
 }
-.field label {
-    display: block;
-    margin: 0 0 8px;
-    font-size: 15px;
-    font-weight: bold;
+.result-label{font-size:15px;color:var(--muted)}
+.result-value{
+    display:block;
+    margin-top:7px;
+    font-size:clamp(25px,5vw,34px);
+    font-weight:bold;
+    color:var(--accent-dark);
+    overflow-wrap:anywhere;
 }
-input,
-select {
-    width: 100%;
-    min-height: 49px;
-    padding: 10px 13px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: #fffaf0;
-    color: var(--text);
-    font-family: Arial, sans-serif;
-    font-size: 16px;
+.rate-info{
+    margin:13px 0 0;
+    color:var(--muted);
+    text-align:center;
+    font-size:14px;
 }
-input:focus,
-select:focus {
-    outline: 2px solid var(--border-light);
-    outline-offset: 2px;
+.currency-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:12px;
 }
-.swap-button {
-    width: 44px;
-    height: 49px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--accent);
-    color: white;
-    font-size: 22px;
-    cursor: pointer;
+.currency-card{
+    padding:15px;
+    border:1.5px solid var(--border-light);
+    border-radius:8px;
+    background:#fff8e6;
 }
-.swap-button:hover {
-    background: var(--accent-hover);
+.currency-card strong{
+    display:block;
+    font-size:18px;
+    margin-bottom:7px;
 }
-.result-panel {
-    margin-top: 20px;
-    padding: 17px;
-    border: 1px solid var(--border-light);
-    border-radius: 9px;
-    background: var(--panel-strong);
-    text-align: center;
+.currency-card span{color:var(--muted)}
+.status{
+    text-align:center;
+    padding:12px;
+    color:var(--muted);
 }
-.result-label {
-    margin-bottom: 8px;
-    font-size: 15px;
-    font-weight: bold;
+.error{color:#9a2d20}
+footer{
+    width:min(850px,calc(100% - 28px));
+    margin:0 auto;
+    padding:20px 10px 30px;
+    border-top:1px solid var(--border);
+    text-align:center;
+    color:var(--muted);
+    font-size:14px;
 }
-.result-value {
-    min-height: 34px;
-    overflow-wrap: anywhere;
-    color: var(--accent);
-    font-size: clamp(23px, 4vw, 30px);
-    font-weight: bold;
-}
-.rate-info {
-    margin-top: 10px;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.6;
-    text-align: center;
-}
-.message {
-    min-height: 24px;
-    margin: 16px 0 0;
-    color: var(--muted);
-    font-size: 14px;
-    text-align: center;
-}
-.message.error {
-    color: #9b2920;
-}
-.section-heading {
-    margin: 40px 0 15px;
-    padding-bottom: 9px;
-    border-bottom: 1px solid var(--border-light);
-    font-size: 25px;
-}
-.currency-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
-}
-.currency-card {
-    padding: 16px;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    background: var(--panel);
-    box-shadow: var(--shadow);
-}
-.currency-card h3 {
-    margin: 0 0 9px;
-    color: var(--accent);
-    font-size: 19px;
-}
-.currency-card p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.5;
-}
-.footer {
-    margin-top: 48px;
-    padding-top: 20px;
-    border-top: 3px double var(--border);
-    text-align: center;
-    font-size: 14px;
-    line-height: 1.9;
-}
-.footer a {
-    color: var(--accent);
-    font-weight: bold;
-}
-.loading {
-    opacity: .7;
-}
-@media (max-width: 620px) {
-    body {
-        padding: 27px 13px 20px;
+footer a{font-weight:bold}
+@media(max-width:600px){
+    header{padding-bottom:20px}
+    .toolbar{
+        grid-template-columns:45px 75px minmax(0,1fr);
+        gap:7px;
     }
-    .toolbar {
-        grid-template-columns: 45px 1fr;
+    .toolbar-info:last-child{
+        grid-column:1/-1;
+        min-height:37px;
     }
-    .toolbar .status {
-        grid-column: 1 / -1;
-        grid-row: 2;
-    }
-    .toolbar .counter {
-        grid-column: 2;
-        grid-row: 1;
-    }
-    .toolbar .section-label {
-        display: none;
-    }
-    .converter-grid {
-        grid-template-columns: 1fr;
-        gap: 13px;
-    }
-    .swap-button {
-        justify-self: center;
-        transform: rotate(90deg);
-    }
-    .panel {
-        padding: 19px 15px;
-    }
-    .currency-list {
-        grid-template-columns: 1fr;
-    }
+    .menu-button,.toolbar-info{font-size:13px}
+    .panel{padding:19px 16px}
+    .panel h2{font-size:23px}
+    .converter-grid{grid-template-columns:1fr}
+    main{padding-top:24px}
 }
 </style>
 </head>
 <body>
-<div class="page">
-    <header class="site-header">
-        <h1><a href="./">Pinguán Pénzváltó</a></h1>
-        <p><a href="https://pinguana.fandom.com/hu/wiki/Main_Page" target="_blank" rel="noopener">Pinguána Unio</a> – Hivatalos pénzváltó</p>
-    </header>
+<header>
+    <h1>Pinguán Pénzváltó</h1>
+    <p><a href="https://pinguana.fandom.com/hu/wiki/Main_Page" target="_blank" rel="noopener">Pinguán Unio</a> – Hivatalos pénzváltó</p>
+</header>
 
-    <hr class="top-line">
-
+<div class="container">
     <nav class="toolbar">
-        <button class="menu-button" id="menuButton" aria-label="Menü megnyitása" aria-expanded="false">☰</button>
-        <div class="section-label">Pénznemek</div>
-        <div class="status" id="status">Pénznemek betöltése...</div>
-        <div class="counter" id="counter">– pénznem</div>
+        <div class="menu-wrap">
+            <button class="menu-button hamburger" id="currencyMenuButton" aria-label="Pénznemek menü" aria-expanded="false">☰</button>
+            <div class="dropdown" id="currencyMenu">
+                <h2>Pénznemek</h2>
+                <div id="currencyMenuList" class="status">Pénznemek betöltése...</div>
+            </div>
+        </div>
+
+        <div class="menu-wrap">
+            <button class="menu-button" id="pagesMenuButton" aria-expanded="false">Oldalak</button>
+            <div class="dropdown" id="pagesMenu">
+                <h2>Oldalak</h2>
+                <h3>Kapcsolódó oldalak</h3>
+                <a href="https://pinguana.fandom.com/hu/wiki/P%C3%A9nznemek" target="_blank" rel="noopener">Pénznemek</a>
+                <h3>Szerkesztési oldalak</h3>
+                <a href="https://pinguana.fandom.com/hu/wiki/Modul:Penzvalto/adatbazis" target="_blank" rel="noopener">Adatbázis program</a>
+                <a href="https://pinguana.fandom.com/hu/wiki/Modul:Penzvalto/API" target="_blank" rel="noopener">API program</a>
+                <a href="https://github.com/ETEA922/penzvalto/blob/main/index.html" target="_blank" rel="noopener">Pénzváltó programja</a>
+            </div>
+        </div>
+
+        <div class="toolbar-info">Pénznem átváltása</div>
+        <div class="toolbar-info" id="currencyCount">Betöltés...</div>
     </nav>
 
-    <div class="menu-panel" id="menuPanel">
-        <a href="#converter">Pénzváltó</a>
-        <a href="#currencies">Pénznemek</a>
-        <a href="https://pinguana.fandom.com/hu/wiki/Main_Page" target="_blank" rel="noopener">Pinguána-wiki ↗</a>
-        <a href="https://github.com/ETEA922/penzvalto" target="_blank" rel="noopener">GitHub ↗</a>
-    </div>
-
     <main>
-        <section class="panel" id="converter">
-            <h2>Add meg az átváltani kívánt összeget!</h2>
+        <section class="panel">
+            <h2>Pénzváltó</h2>
+            <h3>Váltsd át a pénzedet egyszerűen!</h3>
 
             <div class="converter-grid">
                 <div class="field">
                     <label for="amount">Összeg</label>
-                    <input id="amount" type="number" min="0" step="any" placeholder="Például: 12,5" value="1">
+                    <input id="amount" type="number" step="any" min="0" value="1" placeholder="Írd be az összeget">
                 </div>
-
-                <button class="swap-button" id="swapButton" type="button" aria-label="Pénznemek felcserélése" title="Pénznemek felcserélése">⇄</button>
-
                 <div class="field">
-                    <label for="fromCurrency">Kiinduló pénznem</label>
-                    <select id="fromCurrency" disabled>
-                        <option>Betöltés...</option>
-                    </select>
+                    <label for="fromCurrency">Erről a pénznemről</label>
+                    <select id="fromCurrency"></select>
                 </div>
-
                 <div class="field">
-                    <label for="toCurrency">Eredmény pénzneme</label>
-                    <select id="toCurrency" disabled>
-                        <option>Betöltés...</option>
-                    </select>
+                    <label for="toCurrency">Erre a pénznemre</label>
+                    <select id="toCurrency"></select>
                 </div>
             </div>
 
-            <div class="result-panel">
-                <div class="result-label">Átváltott összeg</div>
-                <div class="result-value" id="result">–</div>
+            <div class="swap-row">
+                <button class="swap-button" id="swapButton" title="Pénznemek felcserélése" aria-label="Pénznemek felcserélése">⇅</button>
             </div>
 
-            <div class="rate-info" id="rateInfo">Az árfolyamadatok betöltés után jelennek meg.</div>
-            <p class="message" id="message" aria-live="polite">A pénznemek adatainak betöltése folyamatban van...</p>
+            <div class="result-box">
+                <span class="result-label">Átváltott összeg</span>
+                <output class="result-value" id="result">–</output>
+            </div>
+            <p class="rate-info" id="rateInfo">Az árfolyamok betöltése...</p>
         </section>
 
-        <section id="currencies">
-            <h2 class="section-heading">Pénznemek és alapértékeik</h2>
-            <div class="currency-list" id="currencyList">
-                <div class="currency-card loading">Pénznemek betöltése...</div>
+        <section class="panel">
+            <h2>Pénznemek és alapértékeik</h2>
+            <div id="currencyCards" class="currency-list">
+                <p class="status">Pénznemek betöltése...</p>
             </div>
         </section>
     </main>
-
-    <footer class="footer">
-        <a href="https://pinguana.fandom.com/hu/wiki/Main_Page" target="_blank" rel="noopener">Pinguána Unio</a>
-        –
-        <a href="https://pinguana.fandom.com/hu/wiki/Pénzváltó_API" target="_blank" rel="noopener">Pénzváltó adatbázis</a>
-        <br>
-        <a href="https://github.com/ETEA922/penzvalto" target="_blank" rel="noopener">Pinguán Pénzváltó – GitHub</a>
-    </footer>
 </div>
+
+<footer>
+    <p>
+        <a href="https://pinguana.fandom.com/hu/wiki/Main_Page" target="_blank" rel="noopener">Pinguána-wiki</a>
+        · <a href="https://pinguana.fandom.com/hu/wiki/P%C3%A9nzv%C3%A1lt%C3%B3_API" target="_blank" rel="noopener">Wiki API</a>
+        · <a href="https://github.com/ETEA922/penzvalto" target="_blank" rel="noopener">GitHub</a>
+    </p>
+    <p>Pinguán Pénzváltó</p>
+</footer>
 
 <script>
 const API_URL = "https://pinguana.fandom.com/hu/api.php";
 const API_PAGE = "Pénzváltó_API";
 
 let database = null;
-let currencies = [];
 
-const amountInput = document.getElementById("amount");
-const fromSelect = document.getElementById("fromCurrency");
-const toSelect = document.getElementById("toCurrency");
-const resultElement = document.getElementById("result");
-const rateInfo = document.getElementById("rateInfo");
-const message = document.getElementById("message");
-const statusElement = document.getElementById("status");
-const counterElement = document.getElementById("counter");
-const currencyList = document.getElementById("currencyList");
+const elements = {
+    amount: document.getElementById("amount"),
+    from: document.getElementById("fromCurrency"),
+    to: document.getElementById("toCurrency"),
+    result: document.getElementById("result"),
+    rateInfo: document.getElementById("rateInfo"),
+    currencyCards: document.getElementById("currencyCards"),
+    currencyCount: document.getElementById("currencyCount"),
+    currencyMenuList: document.getElementById("currencyMenuList")
+};
 
 function formatNumber(value) {
-    if (!Number.isFinite(value)) return "–";
-
     return new Intl.NumberFormat("hu-HU", {
         maximumFractionDigits: 10
     }).format(value);
 }
 
-function setMessage(text, isError = false) {
-    message.textContent = text;
-    message.classList.toggle("error", isError);
+function getCurrency(code) {
+    return database?.penznemek.find(currency => currency.kod === code);
 }
 
-function findCurrency(code) {
-    return currencies.find(currency => currency.kod === code);
-}
-
-function fillCurrencySelects() {
-    const options = currencies.map(currency => {
-        const option = document.createElement("option");
-        option.value = currency.kod;
-        option.textContent = `${currency.nev} (${currency.kod})`;
-        return option;
+function closeMenus(except) {
+    document.querySelectorAll(".dropdown").forEach(menu => {
+        if (menu !== except) menu.classList.remove("open");
     });
-
-    fromSelect.replaceChildren(...options.map(option => option.cloneNode(true)));
-    toSelect.replaceChildren(...options.map(option => option.cloneNode(true)));
-
-    const defaultFrom = database.alapPenznem || "PNG";
-    const defaultTo = database.alapEredmenyPenznem || "PNC";
-
-    fromSelect.value = findCurrency(defaultFrom) ? defaultFrom : currencies[0].kod;
-    toSelect.value = findCurrency(defaultTo) ? defaultTo : currencies[currencies.length - 1].kod;
-
-    fromSelect.disabled = false;
-    toSelect.disabled = false;
-}
-
-function displayCurrencyCards() {
-    currencyList.replaceChildren();
-
-    currencies.forEach(currency => {
-        const card = document.createElement("article");
-        card.className = "currency-card";
-
-        const title = document.createElement("h3");
-        title.textContent = `${currency.nev} (${currency.kod})`;
-
-        const description = document.createElement("p");
-        description.textContent = `1 ${currency.nev} = ${formatNumber(currency.alapErtek)} ${database.alapEgyseg || "Pinguán"}`;
-
-        card.append(title, description);
-        currencyList.appendChild(card);
+    document.querySelectorAll(".menu-button").forEach(button => {
+        button.setAttribute("aria-expanded", button.nextElementSibling === except ? "true" : "false");
     });
 }
 
-function calculate() {
-    if (!currencies.length) return;
-
-    const amount = Number(amountInput.value);
-    const fromCurrency = findCurrency(fromSelect.value);
-    const toCurrency = findCurrency(toSelect.value);
-
-    if (amountInput.value.trim() === "" || !Number.isFinite(amount) || amount < 0) {
-        resultElement.textContent = "–";
-        rateInfo.textContent = "";
-        setMessage("Adj meg egy érvényes, nem negatív összeget!");
-        return;
-    }
-
-    if (!fromCurrency || !toCurrency) {
-        resultElement.textContent = "–";
-        setMessage("Nem található a kiválasztott pénznem.", true);
-        return;
-    }
-
-    const baseAmount = amount * Number(fromCurrency.alapErtek);
-    const convertedAmount = baseAmount / Number(toCurrency.alapErtek);
-
-    if (!Number.isFinite(convertedAmount)) {
-        resultElement.textContent = "–";
-        setMessage("Az átváltás nem sikerült.", true);
-        return;
-    }
-
-    resultElement.textContent = `${formatNumber(convertedAmount)} ${toCurrency.nev}`;
-
-    const rate = Number(fromCurrency.alapErtek) / Number(toCurrency.alapErtek);
-    rateInfo.textContent = `1 ${fromCurrency.nev} = ${formatNumber(rate)} ${toCurrency.nev}`;
-
-    setMessage("Az átváltás sikeres.");
+function toggleMenu(menuId, button) {
+    const menu = document.getElementById(menuId);
+    const willOpen = !menu.classList.contains("open");
+    closeMenus(willOpen ? menu : null);
+    menu.classList.toggle("open", willOpen);
+    button.setAttribute("aria-expanded", String(willOpen));
 }
+
+document.getElementById("currencyMenuButton").addEventListener("click", function() {
+    toggleMenu("currencyMenu", this);
+});
+
+document.getElementById("pagesMenuButton").addEventListener("click", function() {
+    toggleMenu("pagesMenu", this);
+});
+
+document.addEventListener("click", event => {
+    if (!event.target.closest(".menu-wrap")) closeMenus(null);
+});
 
 async function loadDatabase() {
+    const url = new URL(API_URL);
+    url.searchParams.set("action", "parse");
+    url.searchParams.set("page", API_PAGE);
+    url.searchParams.set("prop", "text");
+    url.searchParams.set("format", "json");
+    url.searchParams.set("origin", "*");
+
     try {
-        statusElement.textContent = "Adatbázis betöltése...";
-        setMessage("A pénznemek adatainak betöltése folyamatban van...");
-
-        const params = new URLSearchParams({
-            action: "parse",
-            page: API_PAGE,
-            prop: "text",
-            format: "json",
-            origin: "*"
-        });
-
-        const response = await fetch(`${API_URL}?${params.toString()}`);
-
-        if (!response.ok) {
-            throw new Error("A wiki API nem érhető el.");
-        }
+        const response = await fetch(url.toString());
+        if (!response.ok) throw new Error("Az API nem érhető el.");
 
         const data = await response.json();
-
-        if (data.error) {
-            throw new Error(data.error.info || "Wiki API-hiba.");
-        }
+        if (data.error) throw new Error(data.error.info || "API-hiba történt.");
 
         const html = data.parse?.text?.["*"];
+        if (!html) throw new Error("Az API válasza üres.");
 
-        if (!html) {
-            throw new Error("Az API nem adott vissza adatot.");
-        }
-
-        const parsedDocument = new DOMParser().parseFromString(html, "text/html");
-        const jsonText = parsedDocument.body.textContent.trim();
-
+        const temporary = document.createElement("div");
+        temporary.innerHTML = html;
+        const jsonText = temporary.textContent.trim();
         database = JSON.parse(jsonText);
 
         if (!Array.isArray(database.penznemek) || database.penznemek.length === 0) {
             throw new Error("Az adatbázisban nem találhatók pénznemek.");
         }
 
-        currencies = database.penznemek;
-
-        currencies.forEach(currency => {
-            if (
-                !currency.kod ||
-                !currency.nev ||
-                !Number.isFinite(Number(currency.alapErtek)) ||
-                Number(currency.alapErtek) <= 0
-            ) {
-                throw new Error("Az adatbázis egyik pénznemének adatai hibásak.");
-            }
-        });
-
         fillCurrencySelects();
+        displayCurrencyMenu();
         displayCurrencyCards();
-
-        counterElement.textContent = `${currencies.length} pénznem`;
-        statusElement.textContent = "Az adatbázis sikeresen betöltve.";
-
+        elements.currencyCount.textContent = database.penznemek.length + " db pénznem";
         calculate();
     } catch (error) {
-        console.error("Pénzváltó adatbázis hiba:", error);
-
-        statusElement.textContent = "Nem sikerült betölteni az adatbázist.";
-        currencyList.textContent = "A pénznemek jelenleg nem tölthetők be.";
-        resultElement.textContent = "–";
-        rateInfo.textContent = "";
-        setMessage(`Hiba: ${error.message}`, true);
+        console.error(error);
+        const message = "Nem sikerült betölteni az adatbázist: " + error.message;
+        elements.currencyMenuList.innerHTML = '<p class="status error"></p>';
+        elements.currencyMenuList.querySelector("p").textContent = message;
+        elements.currencyCards.innerHTML = '<p class="status error"></p>';
+        elements.currencyCards.querySelector("p").textContent = message;
+        elements.currencyCount.textContent = "Betöltési hiba";
+        elements.rateInfo.textContent = message;
     }
 }
 
-function swapCurrencies() {
-    const previousFrom = fromSelect.value;
-    fromSelect.value = toSelect.value;
-    toSelect.value = previousFrom;
-    calculate();
+function fillCurrencySelects() {
+    elements.from.innerHTML = "";
+    elements.to.innerHTML = "";
+
+    database.penznemek.forEach(currency => {
+        const label = currency.nev + " (" + currency.kod + ")";
+        elements.from.add(new Option(label, currency.kod));
+        elements.to.add(new Option(label, currency.kod));
+    });
+
+    elements.from.value = database.alapPenznem || "PNG";
+    elements.to.value = database.alapEredmenyPenznem || "PNC";
 }
 
-document.getElementById("swapButton").addEventListener("click", swapCurrencies);
+function displayCurrencyMenu() {
+    elements.currencyMenuList.innerHTML = "";
 
-amountInput.addEventListener("input", calculate);
-fromSelect.addEventListener("change", calculate);
-toSelect.addEventListener("change", calculate);
-
-const menuButton = document.getElementById("menuButton");
-const menuPanel = document.getElementById("menuPanel");
-
-menuButton.addEventListener("click", () => {
-    const isOpen = menuPanel.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded", String(isOpen));
-});
-
-menuPanel.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-        menuPanel.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
+    database.penznemek.forEach(currency => {
+        const button = document.createElement("button");
+        button.className = "currency-menu-item";
+        button.type = "button";
+        button.textContent = currency.nev + " (" + currency.kod + ")";
+        button.addEventListener("click", () => {
+            elements.from.value = currency.kod;
+            calculate();
+            closeMenus(null);
+        });
+        elements.currencyMenuList.appendChild(button);
     });
+}
+
+function displayCurrencyCards() {
+    elements.currencyCards.innerHTML = "";
+
+    database.penznemek.forEach(currency => {
+        const card = document.createElement("div");
+        card.className = "currency-card";
+
+        const name = document.createElement("strong");
+        name.textContent = currency.nev + " (" + currency.kod + ")";
+
+        const value = document.createElement("span");
+        value.textContent = "1 " + currency.nev + " = " + formatNumber(currency.alapErtek) + " Pinguán";
+
+        card.append(name, value);
+        elements.currencyCards.appendChild(card);
+    });
+}
+
+function calculate() {
+    if (!database) return;
+
+    const amount = Number(elements.amount.value);
+    const fromCurrency = getCurrency(elements.from.value);
+    const toCurrency = getCurrency(elements.to.value);
+
+    if (!Number.isFinite(amount) || !fromCurrency || !toCurrency) {
+        elements.result.textContent = "–";
+        elements.rateInfo.textContent = "Adj meg egy érvényes összeget!";
+        return;
+    }
+
+    const pinguánAmount = amount * fromCurrency.alapErtek;
+    const convertedAmount = pinguánAmount / toCurrency.alapErtek;
+
+    elements.result.textContent = formatNumber(convertedAmount) + " " + toCurrency.nev;
+    elements.rateInfo.textContent =
+        "1 " + fromCurrency.nev + " = " +
+        formatNumber(fromCurrency.alapErtek / toCurrency.alapErtek) +
+        " " + toCurrency.nev;
+}
+
+elements.amount.addEventListener("input", calculate);
+elements.from.addEventListener("change", calculate);
+elements.to.addEventListener("change", calculate);
+
+document.getElementById("swapButton").addEventListener("click", () => {
+    const oldFrom = elements.from.value;
+    elements.from.value = elements.to.value;
+    elements.to.value = oldFrom;
+    calculate();
 });
 
 loadDatabase();
