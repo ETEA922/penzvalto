@@ -8,12 +8,12 @@
 <style>
 :root{
     --bg:#f3e7c7;
-    --panel:#fff9e8;
-    --panel2:#eee0bd;
+    --panel:#f8edcf;
+    --panel2:#e8d8b3;
     --text:#49351f;
     --muted:#80613a;
     --border:#9a7541;
-    --border-light:#d9c9a5;
+    --border-light:#d0bd94;
     --accent:#795326;
     --accent-dark:#62421f;
     --shadow:0 5px 15px rgba(75,49,17,.13);
@@ -81,7 +81,7 @@ header p a{font-weight:bold}
 .menu-button:hover{background:var(--accent-dark)}
 .menu-button.hamburger{font-family:Arial,sans-serif;font-size:25px}
 .toolbar-info{
-    background:#fff7e2;
+    background:#f5e8c8;
     padding:0 13px;
     text-align:center;
     color:var(--accent-dark);
@@ -123,7 +123,7 @@ header p a{font-weight:bold}
     font-weight:bold;
     font-size:15px;
 }
-.dropdown a:hover,.currency-menu-item:hover{background:#f0e2c2}
+.dropdown a:hover,.currency-menu-item:hover{background:#eaddbd}
 .currency-menu-item{
     width:100%;
     background:transparent;
@@ -136,7 +136,7 @@ header p a{font-weight:bold}
 }
 main{padding-top:35px}
 .panel{
-    background:rgba(255,250,234,.84);
+    background:var(--panel);
     border:2px solid var(--border);
     border-radius:12px;
     padding:24px 28px;
@@ -165,7 +165,7 @@ input,select{
     width:100%;
     min-height:49px;
     padding:10px 12px;
-    background:#fffaf0;
+    background:#f5e8c8;
     color:var(--text);
     border:1.5px solid var(--border);
     border-radius:7px;
@@ -201,13 +201,13 @@ input:focus,select:focus{
     align-items:center;
     justify-content:center;
 }
-.swap-button:hover{background:#e5d2a8}
+.swap-button:hover{background:#ddc99e}
 .result-box{
     margin-top:20px;
     padding:18px;
     border:1.5px solid var(--border);
     border-radius:8px;
-    background:#fff6df;
+    background:#ead9b5;
     text-align:center;
 }
 .result-label{font-size:15px;color:var(--muted)}
@@ -234,7 +234,7 @@ input:focus,select:focus{
     padding:15px;
     border:1.5px solid var(--border-light);
     border-radius:8px;
-    background:#fff8e6;
+    background:#f0e2c2;
 }
 .currency-card strong{
     display:block;
@@ -508,7 +508,7 @@ function displayCurrencyCards() {
         name.textContent = currency.nev + " (" + currency.kod + ")";
 
         const value = document.createElement("span");
-        value.textContent = "1 " + currency.nev + " = " + formatNumber(currency.alapErtek) + " Pinguán";
+        value.textContent = "1 " + currency.kod + " = " + formatNumber(currency.alapErtek) + " P";
 
         card.append(name, value);
         elements.currencyCards.appendChild(card);
@@ -531,11 +531,11 @@ function calculate() {
     const pinguánAmount = amount * fromCurrency.alapErtek;
     const convertedAmount = pinguánAmount / toCurrency.alapErtek;
 
-    elements.result.textContent = formatNumber(convertedAmount) + " " + toCurrency.nev + " (" + toCurrency.kod + ")";
+    elements.result.textContent = formatNumber(convertedAmount) + " " + toCurrency.kod;
     elements.rateInfo.textContent =
-        "1 " + fromCurrency.nev + " (" + fromCurrency.kod + ") = " +
+        "1 " + fromCurrency.kod + " = " +
         formatNumber(fromCurrency.alapErtek / toCurrency.alapErtek) +
-        " " + toCurrency.nev + " (" + toCurrency.kod + ")";
+        " " + toCurrency.kod;
 }
 
 elements.amount.addEventListener("input", calculate);
